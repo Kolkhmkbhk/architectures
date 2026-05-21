@@ -1,6 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
 import logoAT from "../imports/logo-architektury.jpg";
 import logoPolytech from "../imports/logo-polytech.png";
+import teamPhoto1 from "../imports/__________________.jpg";
+import teamPhoto2 from "../imports/_______________.jpg";
+import teamPhoto3 from "../imports/_______.jpg";
+import teamPhoto4 from "../imports/_____________.jpg";
+import teamPhoto5 from "../imports/________________.jpg";
+import teamPhoto6 from "../imports/_________________.jpg";
 
 const NAV = [
   { id: "about", label: "О нас" },
@@ -10,6 +18,15 @@ const NAV = [
   { id: "gallery", label: "Фотовернисаж" },
   { id: "news", label: "Новости" },
   { id: "contacts", label: "Контакты" },
+];
+
+const teamMembers = [
+  { name: "Ксения", role: "Руководитель бюро", photo: teamPhoto1, description: "Специальность: Внутренний и международный туризм. Интересы: путешествия, живое общение, изучение языков и нового, чтение." },
+  { name: "Яна", role: "Заместитель руководителя бюро", photo: teamPhoto2, description: "Всей душой люблю историю и искусство. Увлекаюсь живописью, фотографией, литературой и спортом." },
+  { name: "Анна Мельникова", role: "Участник актива", photo: teamPhoto3, description: "Моя специальность - туризм, а музыка и искусство - моё вдохновение. Интересуюсь созданием экскурсий, которые переплетают историю с творчеством." },
+  { name: "Александра Лановюк", role: "Участник актива", photo: teamPhoto4, description: "Меня интересует история и культура Петербурга, люблю ходить пешком и наслаждаться видами великого города!" },
+  { name: "Максим Кондратьев", role: "Участник актива", photo: teamPhoto5, description: "Люблю Петербург, книги и поэзию, а также разные активности для молодёжи, в которых принимаю участие при любой возможности." },
+  { name: "Мария Бойкова", role: "Участник актива", photo: teamPhoto6, description: "Интересуюсь историей, театром, живописью, архитектурой. Люблю прогулки по Петроградской стороне и музеи нашего города." },
 ];
 
 const portfolio = [
@@ -179,56 +196,65 @@ export default function App() {
       </section>
 
       {/* ABOUT */}
-      <Section id="about" eyebrow="О бюро" title="Кто мы и зачем">
-        <div className="grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-5 text-foreground/85 leading-relaxed">
-            <p>
-              <b>«АрхитекТуры»</b> — студенческое проектное бюро (Student Project Bureau «ArkhitekTury»),
-              созданное в Санкт-Петербургском политехническом университете Петра Великого
-              при поддержке Института промышленного менеджмента, экономики и торговли (ИПМЭиТ)
-              и Совета по молодёжной политике СПбПУ.
-            </p>
-            <p>
-              Мы объединяем студентов, увлечённых историей, архитектурой и культурой Петербурга,
-              чтобы превращать академические знания в живой и доступный экскурсионный продукт.
-            </p>
-            <h3 className="text-2xl font-bold pt-4">Цели и задачи</h3>
-            <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2 list-disc pl-5 marker:text-accent">
-              <li>Развитие навыков экскурсоводов</li>
-              <li>Подготовка к профессиональной аттестации</li>
-              <li>Проектирование экскурсионных продуктов</li>
-              <li>Образовательные мероприятия и лекции</li>
-              <li>Содействие в формировании портфолио</li>
-              <li>Работа с грантами и партнёрами</li>
-            </ul>
+      <section id="about">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8 py-20 lg:py-28">
+          <div className="max-w-2xl mb-12 reveal">
+            <div className="text-xs uppercase tracking-[0.25em] text-accent font-bold">О бюро</div>
+            <h2 style={{ fontFamily: 'var(--font-display)' }} className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold">Кто мы и зачем</h2>
           </div>
-          <aside className="bg-card border border-border rounded-2xl p-6 space-y-5">
-            <div>
-              <h4 style={{ fontFamily: 'var(--font-display)' }} className="font-bold text-lg">Состав актива</h4>
-              <ul className="mt-3 space-y-2 text-sm">
-                <li><span className="text-accent font-semibold">·</span> Руководитель бюро</li>
-                <li><span className="text-accent font-semibold">·</span> Отдел культурно-массовой, проектной и образовательной работы</li>
-                <li><span className="text-accent font-semibold">·</span> Медиа-отдел</li>
-                <li><span className="text-accent font-semibold">·</span> Хозяйственный отдел</li>
-              </ul>
+
+          <div className="reveal reveal-delay-1">
+            <div className="grid lg:grid-cols-3 gap-8 mb-12">
+              <div className="lg:col-span-2 space-y-5 text-foreground/85 leading-relaxed">
+                <p>
+                  <b>«АрхитекТуры»</b> — студенческое проектное бюро (Student Project Bureau «ArkhitekTury»),
+                  созданное в Санкт-Петербургском политехническом университете Петра Великого
+                  при поддержке Института промышленного менеджмента, экономики и торговли (ИПМЭиТ)
+                  и Совета по молодёжной политике СПбПУ.
+                </p>
+                <p>
+                  Мы объединяем студентов, увлечённых историей, архитектурой и культурой Петербурга,
+                  чтобы превращать академические знания в живой и доступный экскурсионный продукт.
+                </p>
+                <h3 className="text-2xl font-bold pt-4">Цели и задачи</h3>
+                <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2 list-disc pl-5 marker:text-accent">
+                  <li>Развитие навыков экскурсоводов</li>
+                  <li>Подготовка к профессиональной аттестации</li>
+                  <li>Проектирование экскурсионных продуктов</li>
+                  <li>Образовательные мероприятия и лекции</li>
+                  <li>Содействие в формировании портфолио</li>
+                  <li>Работа с грантами и партнёрами</li>
+                </ul>
+              </div>
+
+              <div className="bg-card border border-border rounded-2xl p-6 space-y-5">
+                <div>
+                  <h4 style={{ fontFamily: 'var(--font-display)' }} className="font-bold text-lg">Управление</h4>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Высший орган — Совет проектного бюро. Заседания проводятся не реже одного раза в год;
+                    на них избирается руководитель и определяются стратегические направления.
+                  </p>
+                </div>
+                <a href="#" onClick={(e) => { e.preventDefault(); alert("Файл Положения будет добавлен."); }}
+                   className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent">
+                  ↓ Скачать Положение (PDF)
+                </a>
+              </div>
             </div>
-            <div>
-              <h4 style={{ fontFamily: 'var(--font-display)' }} className="font-bold text-lg">Управление</h4>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Высший орган — Совет проектного бюро. Заседания проводятся не реже одного раза в год;
-                на них избирается руководитель и определяются стратегические направления.
-              </p>
-            </div>
-            <a href="#" onClick={(e) => { e.preventDefault(); alert("Файл Положения будет добавлен."); }}
-               className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent">
-              ↓ Скачать Положение (PDF)
-            </a>
-          </aside>
+          </div>
         </div>
-      </Section>
+
+        {/* TEAM SLIDER - Full Width */}
+        <div className="w-full bg-secondary/40 py-16">
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
+            <h3 className="text-2xl font-bold mb-8 text-center" style={{ fontFamily: 'var(--font-display)' }}>Состав актива</h3>
+            <TeamSlider />
+          </div>
+        </div>
+      </section>
 
       {/* PORTFOLIO */}
-      <Section id="portfolio" eyebrow="Портфолио" title="Что мы уже водим" alt>
+      <Section id="portfolio" eyebrow="Портфолио" title="Что мы уже проводим" alt>
         <div className="grid md:grid-cols-3 gap-6">
           {portfolio.map((p, i) => (
             <article key={i} className="group bg-card rounded-2xl border border-border overflow-hidden hover:-translate-y-1 transition shadow-sm hover:shadow-xl">
@@ -261,8 +287,21 @@ export default function App() {
         <div className="mt-16">
           <h3 className="text-2xl font-bold">Партнёры</h3>
           <div className="mt-6 flex flex-wrap gap-3">
-            {["Туристско-информационное бюро СПб", "ИПМЭиТ СПбПУ", "Совет по молодёжной политике", "ВКонтакте Сообщество", "ПФКИ"].map((n) => (
-              <div key={n} className="px-5 py-3 rounded-lg bg-card border border-border text-sm text-foreground/80">{n}</div>
+            {[
+              { name: "Туристско-информационное бюро СПб", url: "https://ispb.info/" },
+              { name: "ИПМЭиТ СПбПУ", url: "https://imet.spbstu.ru/" },
+              { name: "Совет по молодёжной политике", url: "https://www.spbstu.ru/university/administration/the-scientific-council/ac_commissions/youth-council/" },
+              { name: "ПФКИ", url: "https://xn--80aeeqaabljrdbg6a3ahhcl4ay9hsa.xn--p1ai/" },
+            ].map((partner) => (
+              <a
+                key={partner.name}
+                href={partner.url}
+                target="_blank"
+                rel="noreferrer"
+                className="px-5 py-3 rounded-lg bg-card border border-border text-sm text-foreground/80 hover:border-accent hover:text-accent hover:-translate-y-1 transition-all duration-200"
+              >
+                {partner.name}
+              </a>
             ))}
           </div>
         </div>
@@ -410,7 +449,7 @@ export default function App() {
             <div className="rounded-2xl overflow-hidden border border-border h-72">
               <iframe
                 title="Карта: Новороссийская ул., 50, Санкт-Петербург"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=30.3680%2C60.0050%2C30.3790%2C60.0125&layer=mapnik&marker=60.00865%2C30.37335"
+                src="https://yandex.ru/map-widget/v1/?ll=30.373350%2C60.008650&mode=search&oid=1077364991&ol=biz&z=16"
                 className="w-full h-full"
                 loading="lazy"
               />
@@ -476,6 +515,61 @@ export default function App() {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function TeamSlider() {
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    { loop: true, align: "start" },
+    [Autoplay({ delay: 4000, stopOnInteraction: false })]
+  );
+
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev();
+  }, [emblaApi]);
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext();
+  }, [emblaApi]);
+
+  return (
+    <div className="relative px-8 md:px-12">
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex gap-6">
+          {teamMembers.map((member, i) => (
+            <div key={i} className="flex-[0_0_100%] sm:flex-[0_0_50%] md:flex-[0_0_33.333%] lg:flex-[0_0_25%] min-w-0 px-2">
+              <div className="bg-card rounded-2xl border border-border p-6 text-center h-full flex flex-col hover:shadow-xl transition-shadow">
+                <div className="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-accent/30 shadow-md">
+                  <img
+                    src={member.photo}
+                    alt={member.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <h4 className="mt-4 font-bold text-lg" style={{ fontFamily: 'var(--font-display)' }}>{member.name}</h4>
+                <p className="text-sm text-accent font-semibold mt-1">{member.role}</p>
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed flex-1">{member.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <button
+        onClick={scrollPrev}
+        className="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-accent text-accent-foreground shadow-xl hover:scale-110 hover:shadow-2xl transition-all flex items-center justify-center text-xl font-bold z-10"
+        aria-label="Предыдущий"
+      >
+        ←
+      </button>
+      <button
+        onClick={scrollNext}
+        className="absolute right-0 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-accent text-accent-foreground shadow-xl hover:scale-110 hover:shadow-2xl transition-all flex items-center justify-center text-xl font-bold z-10"
+        aria-label="Следующий"
+      >
+        →
+      </button>
     </div>
   );
 }
