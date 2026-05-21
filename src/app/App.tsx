@@ -3,12 +3,12 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import logoAT from "../imports/logo-architektury.jpg";
 import logoPolytech from "../imports/logo-polytech.png";
-import teamPhoto1 from "../imports/__________________.jpg";
-import teamPhoto2 from "../imports/_______________.jpg";
-import teamPhoto3 from "../imports/_______.jpg";
-import teamPhoto4 from "../imports/_____________.jpg";
-import teamPhoto5 from "../imports/________________.jpg";
-import teamPhoto6 from "../imports/_________________.jpg";
+import teamPhoto1 from "../imports/Ksenya-Efdotieva.jpg";
+import teamPhoto2 from "../imports/Yana-Rut.jpg";
+import teamPhoto3 from "../imports/Anna-Melnikova.jpg";
+import teamPhoto4 from "../imports/Aleksandra-Lanovuk.jpg";
+import teamPhoto5 from "../imports/Maksim-Kondratiev.jpg";
+import teamPhoto6 from "../imports/Mariya-Boykova.jpg";
 
 const NAV = [
   { id: "about", label: "О нас" },
